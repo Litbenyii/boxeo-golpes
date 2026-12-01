@@ -1,0 +1,15 @@
+toma,ventanas,acc,pred_mas_votada
+guardia/guardia_r5,56,0.946,guardia
+guardia/guardia_r6,46,0.696,guardia
+jab/jab_r3,59,0.949,jab
+jab/jab_r8,56,0.732,jab
+cross/cross_r1,53,0.83,cross
+cross/cross_r9,76,0.0,hook
+hook/hook_r12_der,54,0.778,hook
+hook/hook_r1_izq,57,0.842,hook
+hook/hook_r6_izq,43,0.93,hook
+uppercut/uppercut_r1_izq,61,0.082,jab
+uppercut/uppercut_r2_der,63,0.825,uppercut
+uppercut/uppercut_r6_izq,61,0.934,uppercut
+livershot/livershot_r10_der,40,0.0,uppercut
+livershot/livershot_r4_izq,49,0.837,livershot

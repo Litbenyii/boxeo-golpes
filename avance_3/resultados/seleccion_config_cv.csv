@@ -1,0 +1,4 @@
+config,acc,f1_macro,f1_fold_media,f1_fold_std,hook_a_liver,liver_a_hook
+4 pos+bio | nueva_att,0.715,0.726,0.71,0.042,43,15
+6 pos+vel+bio | nueva_att,0.716,0.721,0.712,0.048,43,26
+7 pos+vel+bio | nueva_meanmax,0.716,0.725,0.699,0.028,55,25

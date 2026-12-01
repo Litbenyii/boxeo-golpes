@@ -1,0 +1,7 @@
+clase,train,val,test,total
+guardia,319,105,102,526
+jab,429,119,115,663
+cross,401,107,129,637
+hook,477,227,154,858
+uppercut,458,201,185,844
+livershot,456,109,89,654
