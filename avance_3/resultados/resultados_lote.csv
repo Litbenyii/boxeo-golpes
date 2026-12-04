@@ -1,0 +1,9 @@
+video,clase_real,frames,acierto_cruda,acierto_suave,mas_predicha
+cross.mov,cross,208,0.534,0.543,cross
+hook_der.mov,hook,185,0.984,1.0,hook
+hook_izq.mov,hook,179,1.0,1.0,hook
+jab.mov,jab,173,0.642,0.642,jab
+livershot_der.mov,livershot,215,0.921,0.93,livershot
+livershot_izq.mov,livershot,186,1.0,1.0,livershot
+uppercut_der.mov,uppercut,192,1.0,1.0,uppercut
+uppercut_izq.mov,uppercut,176,0.955,0.949,uppercut
