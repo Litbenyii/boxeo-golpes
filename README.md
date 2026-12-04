@@ -55,6 +55,7 @@ El modelo final está en [`avance_3/modelo/lstm_boxeo_final.pt`](avance_3/modelo
 5. **Ablación** de 7 configuraciones para ver qué mejora cada cambio, y **regularización** contra el sobreajuste.
 6. **Selección de la configuración por validación cruzada por toma** (pos + bio con atención) y **modelo final** entrenado con todas las tomas.
 7. **Diagnóstico** de las tomas con peor resultado y **demo sobre video** con las mismas features del entrenamiento.
+8. **Prueba fuera del dataset** con videos nuevos con guantes y en otro lugar. Eso permitió detectar y corregir un error del demo: los videos de 30 fps no se llevaban a 20 fps y la ventana cubría menos tiempo que en el entrenamiento.
 
 ---
 
@@ -85,16 +86,40 @@ Tablas, matrices de confusión, curvas y resultados por toma están en [`avance_
 
 ---
 
-## 4. Demo en video
+## 4. Demo en video y pruebas fuera del dataset
 
-Videos en [`avance_3/demo/`](avance_3/demo):
+El modelo se entrenó con tomas **sin guantes, en interior y a ~3 m de la cámara**. Para ver cómo responde fuera de esas condiciones se grabaron videos nuevos **con guantes, en otro lugar (exterior) y más cerca de la cámara**. Esos videos **no forman parte del dataset ni del entrenamiento**.
 
-| Video | Qué muestra |
+El demo remuestrea cualquier video a 20 fps (la frecuencia del entrenamiento), sea cual sea su fps.
+
+### Un golpe por video (8 videos)
+
+| Video | Clase real | Acierto (suavizado) | Clase más predicha |
+|---|---|---|---|
+| cross | cross | 0,543 | cross |
+| hook_der | hook | 1,000 | hook |
+| hook_izq | hook | 1,000 | hook |
+| jab | jab | 0,642 | jab |
+| livershot_der | livershot | 0,930 | livershot |
+| livershot_izq | livershot | 1,000 | livershot |
+| uppercut_der | uppercut | 1,000 | uppercut |
+| uppercut_izq | uppercut | 0,949 | uppercut |
+| **Promedio** | | **0,883** | |
+
+El acierto es el porcentaje de frames cuya clase predicha (suavizada con las últimas 5 predicciones) coincide con la clase del video. Detalle en [`avance_3/resultados/resultados_lote.csv`](avance_3/resultados/resultados_lote.csv).
+
+Hook, livershot y uppercut se reconocen bien (6 de los 8 videos, con 0,93 o más). Los más débiles son **jab (0,64) y cross (0,54)**. Es una muestra pequeña (un video por tipo y por lado) y de una sola persona, así que es orientativa y no una medida de rendimiento: la medida de rendimiento es la validación cruzada de la sección 3.
+
+### Videos incluidos en [`avance_3/demo/`](avance_3/demo)
+
+| Archivo | Qué muestra |
 |---|---|
-| `[COMPLETAR: video_golpe_especifico].mp4` | Un solo tipo de golpe repetido y reconocido por el modelo. Acierto: **[COMPLETAR]** |
-| `[COMPLETAR: video_combinacion].mp4` | Combinación de golpes: se ve cómo cambia la clase predicha en el tiempo |
+| `demo_golpe_fijo.mp4` | `livershot_izq`: un solo tipo de golpe repetido, reconocido por el modelo (acierto 1,00). Es uno de los mejores resultados de la tabla anterior; los demás están en el CSV |
+| `demo_combinacion.mp4` | Combinación de golpes: **jab-cross-livershot_izq-hook_der**. Se ve cómo cambia la clase predicha en el tiempo (`linea_tiempo_combinacion.png`) |
 
-**[COMPLETAR: indicar si los videos son tomas nuevas, fuera del dataset, o tomas del dataset. El modelo final se entrenó con todas las tomas, así que el acierto sobre tomas del dataset no es una medida de rendimiento.]**
+Sobre la combinación: el modelo se entrenó con golpes aislados con regreso a guardia, y una ventana de 1,25 s en una combinación puede contener más de un golpe. La clase predicha es más inestable y cambia con frecuencia; **cross casi no aparece** y **nunca predice guardia**, coherente con que cross fue de los golpes más débiles en las pruebas. **Reconoce los golpes como jab-livershot-hook, pero parece tener problema con cross**.
+
+Ambos videos muestran el esqueleto de los 8 puntos y la clase predicha.
 
 ---
 
@@ -119,3 +144,5 @@ Los videos del dataset (73 tomas propias) no están en el repositorio por su tam
 - Se entrenó con golpes aislados con regreso a guardia; en combinaciones continuas puede fallar más.
 - Pocas tomas por clase (10 a 15) y sobreajuste visible.
 - Tres tomas del conjunto de prueba fallan casi por completo; se mantuvieron en el dataset (diagnóstico en `resultados/`).
+- El modelo se entrenó sin guantes y en un solo lugar; con guantes y en otro lugar rinde peor en jab y cross (sección 4).
+- El notebook de extracción (`01_`) asume videos de 60 fps (toma 1 de cada 3 frames). Si se agregan videos con otro fps al dataset, hay que remuestrear por tiempo como hace el demo.
