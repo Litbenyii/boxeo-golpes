@@ -7,6 +7,20 @@ Clasifica el **tipo de golpe de boxeo** (jab, cross, hook, uppercut, golpe al h�
 
 ---
 
+## Modelo final (lo que hay que usar)
+
+| | |
+|---|---|
+| **Archivo** | [`avance_3/modelo/lstm_boxeo_final.pt`](avance_3/modelo/lstm_boxeo_final.pt) |
+| **Qué es** | Conv1d + BiLSTM + atención temporal, con 26 features por frame (posiciones + biomecánicas), entrenado con las 73 tomas |
+| **Rendimiento** | Accuracy 0,687 ± 0,056 · F1 macro 0,679 ± 0,065 (validación cruzada por toma) |
+| **Cómo usarlo** | [`04_demo_video.ipynb`](avance_3/notebooks/04_demo_video.ipynb): clasifica un video y dibuja la predicción |
+| **Cómo se entrenó** | [`03_entrenar_lstm.ipynb`](avance_3/notebooks/03_entrenar_lstm.ipynb) |
+
+Es el único modelo del repositorio: no hay otros `.pt` ni versiones intermedias en esa carpeta.
+
+---
+
 ## 1. Notebooks finales (los que funcionan para el proyecto)
 
 Están en [`avance_3/notebooks/`](avance_3/notebooks) y se ejecutan **en este orden**, en Google Colab (GPU T4) con los archivos en Google Drive:
